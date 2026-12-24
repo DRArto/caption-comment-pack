@@ -8,7 +8,10 @@ Views without comments is the most common beginner problem. This tool builds the
 ```bash
 python3 caption_pack.py "Chanakya vs Machiavelli" --niche history --vote-a CHANAKYA --vote-b MACHIAVELLI
 python3 caption_pack.py "Why AI prompts sound robotic" --niche ai --vote-a HUMAN --vote-b AI
+python3 caption_pack.py "Chanakya vs Machiavelli" --niche history --vote-a CHANAKYA --vote-b MACHIAVELLI --json
 ```
+
+`--json` prints caption, pinned comment, hashtags and alt text as JSON, so the pack can feed a posting pipeline or scheduler. Identical vote options and empty topics are rejected instead of producing a broken pack.
 
 ## What it does
 - Hook-first caption (the first line works alone in the feed).
