@@ -9,4 +9,11 @@ class T(unittest.TestCase):
         with self.assertRaises(ValueError): build("x","ai","AI","ai")
     def test_empty_topic_rejected(self):
         with self.assertRaises(ValueError): build("  ","ai")
+    def test_youtube_trims_tags(self):
+        p=build("x","history",platform="youtube")
+        self.assertEqual(len(p["hashtags"]),3); self.assertEqual(p["char_limit"],5000); self.assertTrue(p["within_limit"])
+    def test_multiword_vote_rejected(self):
+        with self.assertRaises(ValueError): build("x","ai","MY SIDE","AI")
+    def test_unknown_platform_rejected(self):
+        with self.assertRaises(ValueError): build("x","ai",platform="myspace")
 if __name__=="__main__": unittest.main()
