@@ -14,6 +14,12 @@ class T(unittest.TestCase):
         self.assertEqual(len(p["hashtags"]),3); self.assertEqual(p["char_limit"],5000); self.assertTrue(p["within_limit"])
     def test_multiword_vote_rejected(self):
         with self.assertRaises(ValueError): build("x","ai","MY SIDE","AI")
+    def test_day_prefix(self):
+        p=build("Stone Troll","gaming",series="Altgard",day=2)
+        self.assertTrue(p["caption"].startswith("Day 2 | Altgard | Stone Troll"))
+    def test_bad_day_rejected(self):
+        for bad in (0,-1,1.5,"3"):
+            with self.assertRaises(ValueError): build("x","ai",day=bad)
     def test_unknown_platform_rejected(self):
         with self.assertRaises(ValueError): build("x","ai",platform="myspace")
 if __name__=="__main__": unittest.main()
