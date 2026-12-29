@@ -15,14 +15,16 @@ def _vote(word):
     if not re.fullmatch(r"[A-Z0-9]+",word):
         raise ValueError(f"vote option {word!r} must be one word (letters/digits only)")
     return word
-def build(topic,niche="history",vote_a="YES",vote_b="NO",series="",platform="instagram"):
+def build(topic,niche="history",vote_a="YES",vote_b="NO",series="",platform="instagram",day=None):
     if not topic.strip(): raise ValueError("topic must not be empty")
     if platform not in PLATFORMS: raise ValueError(f"unknown platform {platform!r}")
+    if day is not None and (not isinstance(day,int) or isinstance(day,bool) or day<1): raise ValueError("day must be a positive whole number")
     vote_a,vote_b=_vote(vote_a),_vote(vote_b)
     if vote_a==vote_b: raise ValueError("vote options must differ")
     spec=PLATFORMS[platform]
     tags=TAGS.get(niche,TAGS["creator"])[:spec["max_tags"]]
-    title=(series+" | " if series else "")+topic.strip()
+    prefix=("Day %d | "%day if day else "")+(series.strip()+" | " if series.strip() else "")
+    title=prefix+topic.strip()
     caption=f"{title}\n\nWatch till the end — the twist changes the answer.\n\nComment {vote_a} or {vote_b}. One word. Defend your side.\n\nFollow for the next episode.\n\n"+" ".join(tags)
     pinned=f"Settle this: {vote_a} or {vote_b}? Best argument gets pinned next."
     alt=f"Short vertical video about {topic.strip()}. On-screen text asks viewers to comment {vote_a} or {vote_b}."
@@ -30,9 +32,10 @@ def build(topic,niche="history",vote_a="YES",vote_b="NO",series="",platform="ins
             "platform":platform,"char_limit":spec["char_limit"],
             "within_limit":len(caption)<=spec["char_limit"]}
 def main():
-    p=argparse.ArgumentParser(); p.add_argument("topic"); p.add_argument("--niche",default="history",choices=list(TAGS)); p.add_argument("--vote-a",default="YES"); p.add_argument("--vote-b",default="NO"); p.add_argument("--series",default=""); p.add_argument("--platform",default="instagram",choices=list(PLATFORMS),help="trim hashtags and check the caption limit for this platform"); p.add_argument("--json",action="store_true",help="print the pack as JSON for pipelines")
+    p=argparse.ArgumentParser(); p.add_argument("topic"); p.add_argument("--niche",default="history",choices=list(TAGS)); p.add_argument("--vote-a",default="YES"); p.add_argument("--vote-b",default="NO"); p.add_argument("--series",default=""); p.add_argument("--platform",default="instagram",choices=list(PLATFORMS),help="trim hashtags and check the caption limit for this platform"); p.add_argument("--day",type=int,default=None,help="series day number, e.g. --day 3 prefixes the caption with Day 3 |")
+    p.add_argument("--json",action="store_true",help="print the pack as JSON for pipelines")
     a=p.parse_args()
-    try: pack=build(a.topic,a.niche,a.vote_a,a.vote_b,a.series,a.platform)
+    try: pack=build(a.topic,a.niche,a.vote_a,a.vote_b,a.series,a.platform,a.day)
     except ValueError as e: p.error(str(e))
     if a.json: print(json.dumps(pack,indent=2)); return
     print("CAPTION:\n"+pack["caption"]+"\n\nPINNED COMMENT:\n"+pack["pinned_comment"]+"\n\nALT TEXT:\n"+pack["alt_text"])
