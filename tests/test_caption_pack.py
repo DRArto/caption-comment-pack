@@ -22,4 +22,10 @@ class T(unittest.TestCase):
             with self.assertRaises(ValueError): build("x","ai",day=bad)
     def test_unknown_platform_rejected(self):
         with self.assertRaises(ValueError): build("x","ai",platform="myspace")
+    def test_hindi_pack(self):
+        p=build("काग़ज़ का पुल","ai","हाँ","नहीं",language="hindi")
+        self.assertEqual(p["language"],"hindi"); self.assertIn("हाँ या नहीं",p["caption"])
+        self.assertIn("फ़ैसला करो",p["pinned_comment"]); self.assertIn("कमेंट करें",p["alt_text"])
+    def test_unknown_language_rejected(self):
+        with self.assertRaises(ValueError): build("x","ai",language="hinglish")
 if __name__=="__main__": unittest.main()
