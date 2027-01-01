@@ -37,6 +37,7 @@ No install and no dependencies — you only need Python 3.9+.
 - `--vote-a WORD` / `--vote-b WORD` — the two one-word options.
 - `--platform instagram|youtube|tiktok` — trims hashtags and checks the caption limit.
 - `--series NAME --day N` — daily series prefix, e.g. `Day 2 |`.
+- `--language english|hindi` — Hindi uses Devanagari caption, pinned comment and alt text; vote words may be Devanagari.
 - `--json` — pack as JSON for pipelines.
 - `python3 caption_pack.py --help` — full help. Tests: `python3 -m unittest discover -s tests -v`.
 
@@ -47,6 +48,7 @@ python3 caption_pack.py "Why AI prompts sound robotic" --niche ai --vote-a HUMAN
 python3 caption_pack.py "Chanakya vs Machiavelli" --niche history --vote-a CHANAKYA --vote-b MACHIAVELLI --json
 python3 caption_pack.py "Chanakya vs Machiavelli" --niche history --vote-a CHANAKYA --vote-b MACHIAVELLI --platform youtube
 python3 caption_pack.py "Stone Troll" --niche gaming --series Altgard --day 2
+python3 caption_pack.py "काग़ज़ का पुल" --niche ai --vote-a हाँ --vote-b नहीं --language hindi
 ```
 
 `--json` prints caption, pinned comment, hashtags and alt text as JSON, so the pack can feed a posting pipeline or scheduler. `--platform instagram|youtube|tiktok` trims hashtags to what each platform actually surfaces (YouTube shows the first 3) and checks the caption against its character limit. Vote options must be one word each — identical, multi-word or empty inputs are rejected instead of producing a broken pack.
@@ -62,4 +64,4 @@ Creators who finish the video and then stare at an empty caption box.
 
 `--day N` prefixes the caption with `Day N |` for daily series (combine with `--series`).
 
-Roadmap: Hindi captions. MIT licensed.
+MIT licensed.
